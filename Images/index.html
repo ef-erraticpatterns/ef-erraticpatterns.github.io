@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elisabeth Fischer — XR Designer & Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       Order: About · Work · Projects · Contact
+  ============================================================ -->
+  <nav class="nav" id="nav">
+    <span class="nav__logo">EF</span>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav__mobile" id="navMobile">
+    <ul>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#work" class="mobile-link">Work</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="home">
+    <div class="hero__inner">
+
+      <!-- Left: all text -->
+      <div class="hero__content">
+        <div class="hero__label">
+          <span class="mono">XR Designer &amp; Developer</span>
+        </div>
+        <h1 class="hero__name">
+          <span>Elisabeth</span>
+          <span>Fischer</span>
+        </h1>
+        <p class="hero__tagline">
+          Design and development of immersive applications and serious games at the intersection of culture, education and technology.
+        </p>
+        <div class="hero__divider">
+          <span class="divider-line"></span>
+          <span class="divider-dot"></span>
+          <span class="divider-line"></span>
+        </div>
+        <div class="hero__meta">
+          <span class="mono">Berlin, DE</span>
+          <span class="hero__meta-sep">·</span>
+          <span class="mono">Cultural Informatics &amp; Communication</span>
+        </div>
+      </div>
+
+      <!-- Right: circular profile photo -->
+      <div class="hero__photo-col">
+        <div class="hero__photo">
+          <img src="https://media.publit.io/file/Untitled-design-hp.png" alt="Elisabeth Fischer" />
+        </div>
+      </div>
+
+    </div>
+    <div class="hero__scroll">
+      <span class="mono">scroll</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__num mono">01</span>
+        <h2 class="section__title">About</h2>
+      </div>
+      <div class="about__grid">
+
+        <!-- Left: text + timeline -->
+        <div class="about__text">
+          <p class="about__lead">
+            XR designer and developer specialising in interactive and immersive applications across education, culture, and applied research.
+          </p>
+          <p>
+            With a Master's in Cultural Informatics and Communication and a background in media production, I work across concept, design, and implementation, particularly in Unity/C# and real-time 3D pipelines. My projects include serious games, XR training, and interactive installations for museums, educational institutions, and public audiences.
+          </p>
+          <p>
+            I contribute across the full development process, from early prototyping through deployment and store publishing. I build for mobile and desktop as well as VR/AR/XR, and I'm experienced with the practical constraints that come with real devices, real spaces, and real users.
+          </p>
+          <p>
+            In addition to software development, I support on-site delivery through exhibition and installation design, setup, and ongoing maintenance. I approach interactive technology with ethical responsibility and a strong UX focus, using gamification where it meaningfully contributes to engagement, learning, and reflection.
+          </p>
+
+          <!-- Experience timeline -->
+          <div class="cv__timeline">
+            <span class="skill-group__label mono" style="display:block; margin-bottom:1.4rem;">Experience</span>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">2023 – Now</span>
+              <div class="cv__body">
+                <span class="cv__role">Game Design &amp; Development</span>
+                <span class="cv__org mono">Players Journey GmbH, Berlin</span>
+                <p class="cv__detail">Game design and mechanics for gamified apps in education and culture. App development for Android, desktop and VR. Camera and sound work for 360° environments (stereoscopic, Gaussian splatting, photogrammetry). Project management, exhibition/installation setup and maintenance.</p>
+              </div>
+            </div>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">2022 – 2023</span>
+              <div class="cv__body">
+                <span class="cv__role">XR Designer / Applied ML Designer</span>
+                <span class="cv__org mono">ZAUBAR, Berlin</span>
+                <p class="cv__detail">AR/XR mobile application pipelines and interaction design in collaboration with developers. Applied research into generative ML for visual production, including open-source model testing, parameter iteration, and workflow prototyping. Optimising AI-generated assets for real-time engines, alongside art direction and community management.</p>
+              </div>
+            </div>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">2020 – 2022</span>
+              <div class="cv__body">
+                <span class="cv__role">Project Manager and Facilitator</span>
+                <span class="cv__org mono">Mensch Raum Land e.V., Berlin</span>
+                <p class="cv__detail">Management of international Erasmus+ mobility projects with NGOs and educational institutions. Proposal writing and applications for public funding, partner coordination, reporting, and event delivery (KA2). Youth trainer and facilitator for non-formal education, designing and running workshops that combined media, technology and local cultural heritage.</p>
+              </div>
+            </div>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">06 – 12 / 2020</span>
+              <div class="cv__body">
+                <span class="cv__role">Internship — Documentary Film Production</span>
+                <span class="cv__org mono">Hellenic Parliament Channel, Athens</span>
+                <p class="cv__detail">Producer and Director of two short documentary films for the annual Student Documentary Film screening on EPT (National Greek TV Channel). Involved across the full production process, from conception and scripting through filming and post-production.</p>
+              </div>
+            </div>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">03 – 07 / 2019</span>
+              <div class="cv__body">
+                <span class="cv__role">Internship — Communication Assistant</span>
+                <span class="cv__org mono">Multitrab Productions, Athens Digital Arts Festival</span>
+                <p class="cv__detail">Sponsor &amp; media communication, press releases, digital game exhibition curation, translation.</p>
+              </div>
+            </div>
+
+            <span class="skill-group__label mono" style="display:block; margin: 1.8rem 0 1.2rem;">Education</span>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">2020 – 2022</span>
+              <div class="cv__body">
+                <span class="cv__role">MA — Cultural Informatics &amp; Communication</span>
+                <span class="cv__org mono">University of the Aegean</span>
+                <p class="cv__detail">Specialisation in the development of digital cultural and educational applications, with a focus on interaction design and real-time 3D. Tools and coursework included Unity/C#, UX/UI, digital storytelling, AR/VR development, and 3D workflows (Blender, Cinema 4D, 3D Coat). Master's thesis: "Creative Dialogues with Zdzisław Beksiński."</p>
+              </div>
+            </div>
+
+            <div class="cv__entry">
+              <span class="cv__year mono">2015 – 2020</span>
+              <div class="cv__body">
+                <span class="cv__role">BA — Media &amp; Communication</span>
+                <span class="cv__org mono">National Kapodistrian University of Athens</span>
+                <p class="cv__detail">Focus on digital media and communication design, with an emphasis on human-computer interaction and visual media production. Bachelor's thesis: "Communication Design based on User Experience for Virtual Museums and Exhibitions".</p>
+              </div>
+            </div>
+
+          </div>
+
+
+        </div>
+
+        <!-- Right: skills + languages -->
+        <div class="about__sidebar">
+          <div class="skill-group">
+            <span class="skill-group__label mono">Domains</span>
+            <ul>
+              <li>Extended Reality (XR / AR / VR)</li>
+              <li>Serious Games & Training Experiences</li>
+              <li>Game Design & Game Development</li>
+              <li>Digital Learning & EdTech</li>
+              <li>Instructional & Interaction Design</li>
+              <li>Applied Research & Study Implementation</li>
+              <li>Funding Applications and Proposal Writing</li>
+              <li>Generative AI Systems</li>
+              <li>Exhibition & Installation Design</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <span class="skill-group__label mono">Technologies</span>
+            <ul>
+              <li>Unity / C#</li>
+              <li>Mobile (iOS / Android) · Desktop · VR/AR</li>
+              <li>Blender / Cinema 4D / 3DCoat</li>
+              <li>TouchDesigner</li>
+              <li>360° Production · Stereo capture</li>
+              <li>Photogrammetry · Gaussian Splatting · Reality Capture / Postshot</li>
+              <li>Generative AI (LLMs, image models) · Prompting workflows</li>
+              <li>AI Agents (tool-using workflows / automation)</li>
+              <li>Adobe Creative Suite</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <span class="skill-group__label mono">Languages</span>
+            <ul>
+              <li>Greek — Native</li>
+              <li>German — Native · Goethe C2</li>
+              <li>English — Cambridge Proficiency</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RECENT PROFESSIONAL WORK
+  ============================================================ -->
+  <section class="section section--alt" id="work">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__num mono">02</span>
+        <h2 class="section__title">Selected Professional Work</h2>
+      </div>
+
+      <p class="work__intro">The projects below were developed at <a href="https://www.playersjourney.de" target="_blank" rel="noopener" class="inline-link">Players Journey GmbH</a>, a Berlin-based studio specialising in immersive XR applications for cultural institutions, the public sector, and applied research.</p>
+
+      <!-- ── Future Land ── -->
+      <article class="project project--work">
+        <div class="project__head">
+          <div>
+            <h3 class="project__title">Future Land</h3>
+            <span class="project__company mono">Players Journey × Futurium Berlin</span>
+          </div>
+          <span class="project__year mono">2024</span>
+        </div>
+        <p class="project__desc">Future Land is a browser-based serious game about sustainable agriculture, made for the Futurium science museum in Berlin in partnership with ZALF (Leibniz Centre for Agricultural Landscape Research), TU Dresden, and gamelab.berlin at Humboldt University.</p>
+        <p class="project__desc">Players manage a farm through four scenarios of increasing difficulty, making decisions that have short- and long-term consequences across interconnected ecosystems (forest, lake, fields, city). I was responsible for the full game concept and mechanics, developed in close collaboration with scientists from ZALF and TU Dresden to ensure the content is both scientifically grounded and playable.</p>
+        <div class="project__cover project__cover--duo">
+          <img src="https://futurium.de/uploads/images/FUT_FutureLand_digitales_Game_Key_Visual_1920x1080px_RZ2.jpg" alt="Future Land — key visual" />
+          <img src="Images/futureland-gameplay.png" alt="Future Land — gameplay decision screen" />
+        </div>
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Role</span><span>Game Design &amp; Project Management</span></div>
+          <div class="project__meta-item"><span class="mono">Responsibilities</span><span>Game design, challenge system, project coordination</span></div>
+          <div class="project__meta-item"><span class="mono">Technologies</span><span>Unity, WebGL</span></div>
+          <div class="project__meta-item"><span class="mono">Client</span><span>Futurium Berlin</span></div>
+        </div>
+        <a class="project__link" href="https://futurium.de/futureland" target="_blank" rel="noopener">View Project <span>→</span></a>
+      </article>
+
+      <!-- ── Aktionslabor ZEIT ── -->
+      <article class="project project--work">
+        <div class="project__head">
+          <div>
+            <h3 class="project__title">Aktionslabor ZEIT — Die Redaktionelle Gesellschaft</h3>
+            <span class="project__company mono">Players Journey × Zeit-Stiftung Bucerius</span>
+          </div>
+          <span class="project__year mono">2024</span>
+        </div>
+        <p class="project__desc">A travelling interactive exhibition on news literacy and media competence, initiated by the Zeit-Stiftung Bucerius in cooperation with the Hamburger Bücherhallen. Grounded in the media theory of Prof. Dr. Bernhard Pörksen, it targets adults with limited prior exposure to disinformation and makes media criticism tangible through direct experience.</p>
+        <p class="project__desc">The VR component places the player inside a 360° everyday scene, then reveals how the same event is framed differently across media sources — showing experientially that framing and context shape understanding more than facts alone. Misinformation mechanics are demonstrated and then unpacked. The installation consists of an info pillar, tablet, and VR headset. I was lead developer, did all 360° VR photography, and set up and maintained the exhibition across its German tour, premiering on World Press Freedom Day 2024 at the Hamburg Zentralbibliothek. Today it has been displayed in 6+ libraries across Germany.</p>
+        <div class="project__cover project__cover--duo">
+          <img src="https://framerusercontent.com/images/SGxLi7yBnQtvdbT7re8UmyR7bXA.jpg" alt="Aktionslabor ZEIT — VR headset" />
+          <img src="Images/aktionslabor-ar-park.png" alt="Aktionslabor ZEIT — exhibition in park" />
+        </div>
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Role</span><span>Lead Developer / 360° VR Photography / Exhibition Setup</span></div>
+          <div class="project__meta-item"><span class="mono">Responsibilities</span><span>App development, VR 360° photography, installation setup &amp; maintenance</span></div>
+          <div class="project__meta-item"><span class="mono">Technologies</span><span>Unity, 360° Camera, VR Headset, Tablet</span></div>
+          <div class="project__meta-item"><span class="mono">Client</span><span>Zeit-Stiftung Bucerius / Hamburger Bücherhallen</span></div>
+        </div>
+        <a class="project__link" href="https://www.playersjourney.de/projects/aktionslabor-vr" target="_blank" rel="noopener">View Project <span>→</span></a>
+      </article>
+
+      <!-- ── Antidoping 360° ── -->
+      <article class="project project--work">
+        <div class="project__head">
+          <div>
+            <h3 class="project__title">Antidoping 360° — Virtuelle Prävention</h3>
+            <span class="project__company mono">Players Journey × NADA</span>
+          </div>
+          <span class="project__year mono">2024</span>
+        </div>
+        <p class="project__desc">A 360° VR experience developed to support the educational work of NADA (Germany's National Anti-Doping Agency) ahead of UEFA EURO 2024. It guides athletes through the doping control process, explaining rights and what to expect, with the aim of reducing anxiety and building a more confident, informed relationship with anti-doping procedures.</p>
+        <p class="project__desc">The experience combines immersive stereoscopic 360° sports footage with layered in-VR media: audio, photography, 2D video, and text. Authentic athlete interviews add a personal dimension, and interactive decision points let users shape the flow. Works with or without a headset. Produced at 11K stereo resolution. I was involved from the conception phase through delivery, contributing to the content structure and experience design, then handling all VR video and photography production, casting, shoot logistics, and ongoing app maintenance.</p>
+        <div class="project__cover project__cover--duo">
+          <img src="https://framerusercontent.com/images/y0JNAiAhfDJGVV6ngZUa04l1AZk.png" alt="Antidoping 360° — VR prevention experience" />
+          <img src="Images/antidoping-interactive.png" alt="Antidoping 360° — interactive decision screen" />
+        </div>
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Role</span><span>Conception / 360° Production / App Maintenance</span></div>
+          <div class="project__meta-item"><span class="mono">Responsibilities</span><span>Experience conception, VR video &amp; photo production, casting, shoot logistics, app maintenance</span></div>
+          <div class="project__meta-item"><span class="mono">Technologies</span><span>360° Stereo Camera 11K, Unity, VR &amp; Web App</span></div>
+          <div class="project__meta-item"><span class="mono">Client</span><span>NADA — Nationale Anti Doping Agentur</span></div>
+        </div>
+        <a class="project__link" href="https://www.playersjourney.de/projects/antidoping-360" target="_blank" rel="noopener">View Project <span>→</span></a>
+      </article>
+
+      <!-- ── AAT-APOLLON ── -->
+      <article class="project project--work">
+        <div class="project__head">
+          <div>
+            <h3 class="project__title">AAT-APOLLON — Cognitive Training App</h3>
+            <span class="project__company mono">Players Journey × APOLLON University</span>
+          </div>
+          <span class="project__year mono">2024</span>
+        </div>
+        <p class="project__desc">A mobile cognitive training app developed for an online study with APOLLON University of Applied Sciences, funded by the Federal Ministry of Education and Research. The app implements an Approach–Avoidance Task (AAT): distance students swipe to approach study-related images and push away leisure images, supporting the study's investigation of automatic behavioural associations. A colour-based swiping variant served as the control condition.</p>
+        <p class="project__desc">I was lead developer for iOS and Android, taking the project from interaction design through to store release. On completion, participants receive a unique code used to continue the study flow and link their app session to the questionnaire. Session data is recorded in a database for research analysis, and I implemented the code logic and the data pipeline end to end.</p>
+        <div class="project__cover project__cover--trio">
+          <img src="Images/aat-session.png" alt="AAT app — session timer" />
+          <img src="Images/aat-welcome.png" alt="AAT app — welcome screen" />
+          <img src="Images/aat-results.png" alt="AAT app — results screen" />
+        </div>
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Role</span><span>Lead Developer (iOS &amp; Android)</span></div>
+          <div class="project__meta-item"><span class="mono">Responsibilities</span><span>Full app development, data pipeline, code system, store release</span></div>
+          <div class="project__meta-item"><span class="mono">Technologies</span><span>Unity, iOS, Android, Real-time Database</span></div>
+          <div class="project__meta-item"><span class="mono">Client</span><span>APOLLON University / BMBF</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__num mono">03</span>
+        <h2 class="section__title">Master &amp; Academic Projects</h2>
+      </div>
+
+      <!-- ── Beksiński ── -->
+      <article class="project">
+        <div class="project__head">
+          <h3 class="project__title">The Worlds of Zdzisław Beksiński</h3>
+          <span class="project__year mono">June 2022</span>
+        </div>
+
+        <p class="project__desc">
+          Master's thesis for the degree programme "Design of Digital Cultural Applications." Title: <em>"Creative Dialogues with Zdzisław Beksiński."</em>
+        </p>
+        <p class="project__desc">
+          "The Worlds of Zdzisław Beksiński" is an "enriched" virtual gallery for Desktop. The purpose of the application is on the one hand to allow the user to admire Beksiński's works in a digital space, and on the other hand to be able to "dive" into them, navigate through the worlds depicted in the paintings and interact with the objects within them. At the same time, the user is not only a spectator — they are asked to find the way out of the paintings and back into the gallery. In this way the application acquires game elements, with the aim of immersing the player further and offering a more complete experience: an audiovisual journey rather than a simple tour of a digital gallery.
+        </p>
+        <p class="project__desc">
+          The aim is to transport the viewer into the fantastic, grotesque and surreal worlds that Beksiński depicts in his paintings. Initially the user is placed in an imaginary gallery inspired by a real exhibition of his works in the basement of a state building in a suburb of Kraków, Poland. The player can tour the gallery and observe four different works, some photographic works, and an excerpt from an interview. They are then invited to "dive" into the works, navigate the different worlds, interact with objects and figures within them, and discover the way to escape back to the gallery.
+        </p>
+        <p class="project__desc">
+          For the creation of this application, Cinema 4D and 3D Coat were used for 3D modelling and sculpting, and Unity Engine 2020.3.20 for game development and mechanics.
+        </p>
+
+        <!-- Image gallery -->
+        <div class="gallery">
+          <div class="gallery__main">
+            <img src="Images/beksinski-scene-1.png" alt="Beksiński — Unity scene" class="gallery__main-img" id="main-beksinski" />
+          </div>
+          <div class="gallery__thumbs">
+            <img src="Images/beksinski-scene-1.png"       alt="Unity scene"        class="gallery__thumb active" onclick="setMain('main-beksinski',this,'Images/beksinski-scene-1.png')" />
+            <img src="Images/beksinski-ingame-1.png"      alt="In-game render"     class="gallery__thumb"        onclick="setMain('main-beksinski',this,'Images/beksinski-ingame-1.png')" />
+            <img src="Images/beksinski-painting.jpg"      alt="Beksiński painting" class="gallery__thumb"        onclick="setMain('main-beksinski',this,'Images/beksinski-painting.jpg')" />
+            <img src="Images/beksinski-gallery-view.png"  alt="Gallery view"       class="gallery__thumb"        onclick="setMain('main-beksinski',this,'Images/beksinski-gallery-view.png')" />
+            <img src="Images/beksinski-sculpt-object.png" alt="3D sculpt — prop"  class="gallery__thumb"        onclick="setMain('main-beksinski',this,'Images/beksinski-sculpt-object.png')" />
+            <img src="Images/beksinski-sculpt-head.png"   alt="3D sculpt — head"  class="gallery__thumb"        onclick="setMain('main-beksinski',this,'Images/beksinski-sculpt-head.png')" />
+            <img src="Images/beksinski-unity-terrain.png" alt="Unity terrain"     class="gallery__thumb"        onclick="setMain('main-beksinski',this,'Images/beksinski-unity-terrain.png')" />
+          </div>
+        </div>
+
+        <!-- Video -->
+        <div class="project__video">
+          <video controls preload="none" poster="https://media.publit.io/file/Screenshot-2023-05-13-141719.png">
+            <source src="https://media.publit.io/file/The-Imaginary-Worlds-of-Zdizlaw-Beksinski.mp4" type="video/mp4">
+          </video>
+          <span class="mono project__video-label">Project Documentation — Video</span>
+        </div>
+
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Context</span><span>Master Thesis Project</span></div>
+          <div class="project__meta-item"><span class="mono">Tools</span><span>Unity 2020, C#, Cinema 4D, 3D Coat</span></div>
+          <div class="project__meta-item"><span class="mono">Role</span><span>Concept, Development, Interaction Design</span></div>
+          <div class="project__meta-item"><span class="mono">Focus</span><span>Spatial narrative &amp; digital heritage translation</span></div>
+        </div>
+        <a class="project__link" href="https://media.publit.io/file/The-worlds-of-Zdizlaw-Beksinski_-_.pdf" target="_blank" rel="noopener">
+          Download Written Thesis (PDF) <span>→</span>
+        </a>
+
+        <!-- Expandable thesis abstract -->
+        <div class="expand">
+          <button class="expand__toggle" onclick="toggleExpand(this)" aria-expanded="false">
+            <span class="expand__label mono">Abstract &amp; Table of Contents</span>
+            <span class="expand__icon">+</span>
+          </button>
+          <div class="expand__body">
+            <p class="expand__text">The thesis was written in Greek. The index below gives an overview of the structure and content.</p>
+            <p class="expand__text">The aim of this project is to introduce a relatively unknown artist in Greece, Zdzisław Beksiński, through an interactive audiovisual experience based on his work. The application "Creative Dialogues with Zdzisław Beksiński" is accessible via Desktop and is a cross between a non-immersive digital museum and an Art Game. The theoretical framework argues that games can be art, with a brief historical analysis of Avant Garde, Dada and New Media Art movements. An analysis of the term "digital museum" is then attempted, with examples from the cultural sphere differentiated by technological means and degree of interaction. The final section analyses the concept of immersion and compares the overall user experience in media with different degrees of immersion.</p>
+            <ol class="expand__toc">
+              <li>Introduction <span>2</span></li>
+              <li>The role of the observer in art <span>3</span>
+                <ol><li>New Media Art and digital games <span>5</span></li></ol>
+              </li>
+              <li>Digital and virtual Museums <span>9</span>
+                <ol><li>Types and examples of virtual and digital museums <span>10</span></li></ol>
+              </li>
+              <li>The issue of immersion <span>13</span>
+                <ol>
+                  <li>Augmented Reality – Virtual Reality <span>14</span></li>
+                  <li>Virtual reality based on User Experience <span>14</span></li>
+                </ol>
+              </li>
+              <li>Application subject <span>17</span></li>
+              <li>Zdzisław Beksiński – The artist <span>18</span></li>
+              <li>Methodology and design <span>23</span>
+                <ol>
+                  <li>General structure of the application <span>23</span></li>
+                  <li>Application sections <span>26</span>
+                    <ol>
+                      <li>Gallery <span>26</span></li>
+                      <li>Painting 1 <span>29</span></li>
+                      <li>Painting 2 <span>33</span></li>
+                      <li>Painting 3 <span>37</span></li>
+                      <li>Painting 4 <span>39</span></li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+              <li>Technical details <span>42</span>
+                <ol>
+                  <li>3D models <span>42</span></li>
+                  <li>Design and game mechanics inside the Unity environment <span>45</span></li>
+                </ol>
+              </li>
+              <li>Conclusion, Limitations, and Prospects <span>48</span></li>
+              <li>Bibliography – Sources <span>49</span></li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── THE WALL ── -->
+      <article class="project">
+        <div class="project__head">
+          <h3 class="project__title">THE WALL : AR</h3>
+          <span class="project__year mono">2021</span>
+        </div>
+        <p class="project__desc">
+          An interactive AR tour and treasure hunt of the most crucial spots along the former Berlin Wall. Final project for the course "Culture and Digital Media II."
+        </p>
+        <p class="project__desc">
+          The neighbourhoods of Mitte, Kreuzberg, and Neukölln were split by the wall — the border between East and West Berlin until 1989. Starting at the Brandenburg Gate, the user is invited to walk a route alongside the wall, stopping at four points. At each stop the user searches for corresponding stickers on the floor and scans them with the AR camera. The markers are placed at the exact vantage point of the original photographer — so when the user scans and points their camera forward, the real perspective aligns precisely with the archive photo, which slowly fades in and out over the real view. This makes it easy to visualise exactly how the city once looked.
+        </p>
+        <p class="project__desc">
+          Furthermore, users can open a panel showing information about important events that took place, as well as archival video material of reportages and news broadcasts taken at that exact spot. This application for Android was made in Unity using the Vuforia AR Engine.
+        </p>
+
+        <!-- Image gallery -->
+        <div class="gallery">
+          <div class="gallery__main">
+            <img src="Images/wall-ar-screen-1.png" alt="THE WALL AR — AR overlay" class="gallery__main-img" id="main-wall" />
+          </div>
+          <div class="gallery__thumbs">
+            <img src="Images/wall-ar-screen-1.png"    alt="AR overlay"           class="gallery__thumb active" onclick="setMain('main-wall',this,'Images/wall-ar-screen-1.png')" />
+            <img src="Images/wall-ar-field-1.jpg"     alt="Field test"           class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-field-1.jpg')" />
+            <img src="Images/wall-ar-field-2.jpg"     alt="Field test 2"         class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-field-2.jpg')" />
+            <img src="Images/wall-ar-screen-2.png"    alt="Street AR view"       class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-screen-2.png')" />
+            <img src="Images/wall-ar-info-screen.png" alt="Info screen"          class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-info-screen.png')" />
+            <img src="Images/wall-ar-scan.png"        alt="Scan interface"       class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-scan.png')" />
+            <img src="Images/wall-ar-map.png"         alt="Route map"            class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-map.png')" />
+            <img src="Images/wall-ar-flowchart.png"   alt="Route flowchart"      class="gallery__thumb"        onclick="setMain('main-wall',this,'Images/wall-ar-flowchart.png')" />
+          </div>
+        </div>
+
+        <div class="project__video">
+          <video controls preload="none" poster="https://media.publit.io/file/Screenshot-2023-05-13-142010.png">
+            <source src="https://media.publit.io/file/THE-WALL-AR.mp4" type="video/mp4">
+          </video>
+          <span class="mono project__video-label">Project Documentation — Video</span>
+        </div>
+
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Context</span><span>Academic — Culture and Digital Media II</span></div>
+          <div class="project__meta-item"><span class="mono">Tools</span><span>Unity, Vuforia AR Engine, Android</span></div>
+          <div class="project__meta-item"><span class="mono">Role</span><span>Lead Developer, UX Design</span></div>
+          <div class="project__meta-item"><span class="mono">Focus</span><span>Site-specific AR &amp; spatial memory</span></div>
+        </div>
+      </article>
+
+      <!-- ── Edge of the World ── -->
+      <article class="project">
+        <div class="project__head">
+          <h3 class="project__title">The Edge of the World</h3>
+          <span class="project__year mono">2021</span>
+        </div>
+        <p class="project__desc">
+          A demo for a desktop game and interactive documentary. Final project for the course "Development of Games and Applications in Mixed and Virtual Reality."
+        </p>
+        <p class="project__desc">
+          This first-person adventure RPG is set in Dikson — a settlement within the Arctic Circle, one of the most northerly inhabited places in the world, once called "the Capital of the Arctic." During the Soviet Union years it had over 5,000 inhabitants; now fewer than 500 remain, alongside countless abandoned houses and an uninhabited island. The player controls Viktor, who searches for parents deported there in 1945. With the help of the few remaining inhabitants and documents found in the abandoned buildings, Viktor tries to find his lost past.
+        </p>
+        <p class="project__desc">
+          The game characters are inspired by real residents of the settlement. The game aims to preserve oral history through interactive storytelling, touching on the relatively unknown deportation of Latvians to Siberia, urbanisation, abandonment, and the courage of remaining residents who choose to stay in one of the world's harshest environments.
+        </p>
+
+        <!-- Image gallery -->
+        <div class="gallery">
+          <div class="gallery__main">
+            <img src="Images/edge-ingame-shop.png" alt="The Edge of the World — in-game interior" class="gallery__main-img" id="main-edge" />
+          </div>
+          <div class="gallery__thumbs">
+            <img src="Images/edge-ingame-shop.png" alt="In-game interior" class="gallery__thumb active" onclick="setMain('main-edge',this,'Images/edge-ingame-shop.png')" />
+            <img src="Images/edge-hud-design.png"  alt="HUD design"       class="gallery__thumb"        onclick="setMain('main-edge',this,'Images/edge-hud-design.png')" />
+            <img src="Images/edge-world-map.jpg"   alt="Dikson world map"  class="gallery__thumb"        onclick="setMain('main-edge',this,'Images/edge-world-map.jpg')" />
+          </div>
+        </div>
+
+        <div class="project__video">
+          <video controls preload="none" poster="Images/edge-video-poster.png">
+            <source src="https://media.publit.io/file/The-edge-of-the-World.mp4" type="video/mp4">
+          </video>
+          <span class="mono project__video-label">Project Documentation — Video</span>
+        </div>
+
+        <div class="project__meta">
+          <div class="project__meta-item"><span class="mono">Context</span><span>Academic — Mixed &amp; Virtual Reality Development</span></div>
+          <div class="project__meta-item"><span class="mono">Tools</span><span>Unity, C#, Environment Design</span></div>
+          <div class="project__meta-item"><span class="mono">Role</span><span>Game Design, Environment Art, Development</span></div>
+          <div class="project__meta-item"><span class="mono">Focus</span><span>Embodied narrative &amp; oral history preservation</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section class="section section--alt" id="contact">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__num mono">04</span>
+        <h2 class="section__title">Contact</h2>
+      </div>
+      <div class="contact__grid">
+        <p class="contact__lead">
+          Open to positions and collaborations in immersive application development, serious games, and applied research projects.
+        </p>
+        <div class="contact__links">
+          <a href="/cdn-cgi/l/email-protection#66030a0f150748000f15050e0314480a0f0714070d091326010b070f0a4805090b" class="contact__item">
+            <span class="mono contact__item-label">Email</span>
+            <span class="contact__item-value"><span class="__cf_email__" data-cfemail="36535a5f455718505f45555e5344185a5f5744575d594376515b575f5a1855595b">[email&#160;protected]</span> <span class="arrow">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <span class="mono">Elisabeth Fischer — XR Designer &amp; Developer</span>
+      <span class="mono">© 2026</span>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Gallery switcher
+    function setMain(mainId, thumb, src) {
+      document.getElementById(mainId).src = src;
+      document.querySelectorAll('.gallery__thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    // Nav scroll state
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav__links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+      });
+      navLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+      });
+      document.getElementById('nav').classList.toggle('nav--scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('navMobile');
+    toggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      toggle.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => {
+      l.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        toggle.classList.remove('open');
+      });
+    });
+
+    // Scroll reveal
+    const animEls = document.querySelectorAll(
+      '.project, .section__header, .about__text, .about__sidebar, .contact__item'
+    );
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    animEls.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
