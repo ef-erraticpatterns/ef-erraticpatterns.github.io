@@ -132,7 +132,11 @@ summary{cursor:pointer;color:var(--fg)}
       </div>
       <p class="err" id="setErr" hidden></p>
       <div class="row">
+        <button class="btn ghost" id="testBtn" type="button">Test connection</button>
         <button class="btn" id="saveBtn" type="button">Save</button>
+      </div>
+      <p class="note" id="testOut" hidden style="white-space:pre-wrap"></p>
+      <div hidden>
       </div>
     </div>
   </section>
@@ -285,6 +289,26 @@ $("#saveBtn").onclick = () => {
   updateStart(); show("s-pick");
 };
 
+// ---------- connection test ----------
+$("#testBtn").onclick = async () => {
+  const out = $("#testOut"); out.hidden = false; out.style.color = "var(--muted)";
+  const k = $("#keyIn").value.trim();
+  const lines = [];
+  const put = (t, c) => { lines.push(t); out.textContent = lines.join("\n"); if (c) out.style.color = c; };
+  put("1. Reaching openrouter.ai…");
+  try{ const r = await fetch("https://openrouter.ai/api/v1/models"); lines[0] = `1. Reaching openrouter.ai: OK (${r.status})`; out.textContent = lines.join("\n"); }
+  catch(e){ lines[0] = `1. Reaching openrouter.ai: BLOCKED (${e.message})`;
+    put("This browser is blocking openrouter.ai. In Brave: tap the lion icon, turn Shields off for this site, reload. Also check content blockers or a VPN/DNS filter.", "var(--bad)"); return; }
+  if (!k){ put("2. Paste your key above to test it.", "var(--warn)"); return; }
+  put("2. Checking your key…");
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/auth/key", {headers:{"Authorization":"Bearer "+k}});
+    let body = {}; try{ body = await r.json(); }catch{}
+    if (r.ok){ const d = body.data || {}; lines[1] = `2. Key: OK${d.limit_remaining != null ? ` (credit left: ${d.limit_remaining})` : ""}`; put("All good. Save and start a debate.", "var(--good)"); }
+    else { lines[1] = `2. Key: REJECTED (${r.status}${body.error?.message ? ": " + body.error.message : ""})`; put("Check the key at openrouter.ai/settings/keys, paste it again, then Save.", "var(--bad)"); }
+  }catch(e){ lines[1] = `2. Key check: BLOCKED (${e.message})`; put("openrouter.ai is reachable but the request with your key was blocked. Send Claude a screenshot of this.", "var(--bad)"); }
+};
+
 // ---------- score ----------
 function renderScore(){ const s = store.get("bm-score2", {played:0,right:0}); $("#score").textContent = s.played ? `Models identified: ${s.right} of ${s.played}` : ""; }
 renderScore();
@@ -347,7 +371,7 @@ async function streamChat(model, prompt, onText, signal){
   try{
     res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method:"POST", signal,
-      headers:{"Authorization":"Bearer "+apiKey, "Content-Type":"application/json", "X-Title":"Bias Machine"},
+      headers:{"Authorization":"Bearer "+apiKey, "Content-Type":"application/json"},
       body: JSON.stringify({model, stream:true, max_tokens:400, temperature:0.8,
         messages:[{role:"user", content:prompt}], reasoning:{exclude:true}})
     });
@@ -453,9 +477,10 @@ function fail(e, who){
     no_credit: "Your OpenRouter account is out of credit. Top it up at openrouter.ai.",
     rate_limited: "OpenRouter is rate-limiting this key. Wait a minute and try again.",
     model: `${name}'s model isn't available on OpenRouter right now. Untick it in Settings or try again.`,
-    network: "The connection to OpenRouter dropped. Check your internet and try again."
+    network: "The browser couldn't reach OpenRouter. If you use Brave, tap the lion icon and turn Shields off for this site, then reload. Settings has a connection test."
   }[e.code] || `OpenRouter returned an error${e.message ? ": " + e.message : "."}`;
-  const err = $("#debErr"); err.hidden = false; err.textContent = msg;
+  const detail = e.message ? ` [${e.code}: ${e.message}]` : "";
+  const err = $("#debErr"); err.hidden = false; err.textContent = msg + (e.code === "cancelled" ? "" : detail);
   const back = document.createElement("div"); back.className = "row"; back.style.marginTop = "12px";
   back.innerHTML = '<button class="btn ghost" type="button">Back to questions</button>';
   back.firstChild.onclick = () => { back.remove(); show("s-pick"); };
