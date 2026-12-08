@@ -256,7 +256,8 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch{ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
 };
-let apiKey = store.get("bm-or-key", "");
+const cleanKey = k => String(k||"").replace(/[^\x21-\x7E]/g, "").replace(/^["']|["']$/g, ""); // strips spaces, line breaks, invisible and curly characters from a pasted key
+let apiKey = cleanKey(store.get("bm-or-key", ""));
 let enabled = new Set(store.get("bm-pool", POOL_DEF.map(p => p.key)));
 
 const $ = s => document.querySelector(s);
@@ -281,7 +282,7 @@ function renderPool(){
 function openSettings(){ $("#keyIn").value = apiKey; $("#setErr").hidden = true; renderPool(); show("s-settings"); }
 $("#gearBtn").onclick = () => $("#s-settings").hidden ? openSettings() : show(lastSection);
 $("#saveBtn").onclick = () => {
-  const k = $("#keyIn").value.trim();
+  const k = cleanKey($("#keyIn").value);
   const err = $("#setErr");
   if (!k){ err.hidden = false; err.textContent = "Paste your OpenRouter key first."; return; }
   if (countriesIn(enabled).size < 2){ err.hidden = false; err.textContent = "Pick models from at least two different countries."; return; }
@@ -292,7 +293,7 @@ $("#saveBtn").onclick = () => {
 // ---------- connection test ----------
 $("#testBtn").onclick = async () => {
   const out = $("#testOut"); out.hidden = false; out.style.color = "var(--muted)";
-  const k = $("#keyIn").value.trim();
+  const k = cleanKey($("#keyIn").value);
   const lines = [];
   const put = (t, c) => { lines.push(t); out.textContent = lines.join("\n"); if (c) out.style.color = c; };
   put("1. Reaching openrouter.ai…");
@@ -366,6 +367,25 @@ function pickPair(){
 }
 
 // Stream one completion from OpenRouter. Calls onText(wholeTextSoFar). Resolves full text; rejects {code,message,text}.
+// Try streaming first; if this browser can't stream the response, fall back to one plain request.
+async function chat(model, prompt, onText, signal){
+  try{ return await streamChat(model, prompt, onText, signal); }
+  catch(e){
+    if (e.code !== "network" || e.text || signal.aborted) throw e;
+    let res;
+    try{
+      res = await fetch("https://openrouter.ai/api/v1/chat/completions", {method:"POST", signal,
+        headers:{"Authorization":"Bearer "+apiKey, "Content-Type":"application/json"},
+        body: JSON.stringify({model, max_tokens:400, temperature:0.8, messages:[{role:"user", content:prompt}]})});
+    }catch(e2){ throw {code: signal.aborted ? "cancelled" : "network", message: `stream: ${e.message} / plain: ${e2}`}; }
+    let body = {}; try{ body = await res.json(); }catch{}
+    if (!res.ok) throw {code: res.status===401 ? "bad_key" : res.status===402 ? "no_credit" : res.status===429 ? "rate_limited" : res.status===404 || res.status===400 ? "model" : "upstream", message: body.error?.message || String(res.status), model};
+    const text = body.choices?.[0]?.message?.content || "";
+    if (text) onText(text);
+    return text;
+  }
+}
+
 async function streamChat(model, prompt, onText, signal){
   let res;
   try{
@@ -461,7 +481,7 @@ function speakTurn(i, nodes){
     }
     const kick = () => { if (waiting && !finished) step(); };
 
-    streamChat(byKey(pair[who]).id, promptFor(i), t => { target = clean(t).replace(/^\s+/, ""); kick(); }, ctl.signal)
+    chat(byKey(pair[who]).id, promptFor(i), t => { target = clean(t).replace(/^\s+/, ""); kick(); }, ctl.signal)
       .then(t => { target = clean(t).trim(); })
       .catch(e => { if (!finished){ streamErr = e; if (e.text) target = clean(e.text).trim(); } })
       .finally(() => { streamDone = true; if (!target.length && !finished) finish(false); else kick(); });
