@@ -301,13 +301,15 @@ $("#testBtn").onclick = async () => {
   catch(e){ lines[0] = `1. Reaching openrouter.ai: BLOCKED (${e.message})`;
     put("This browser is blocking openrouter.ai. In Brave: tap the lion icon, turn Shields off for this site, reload. Also check content blockers or a VPN/DNS filter.", "var(--bad)"); return; }
   if (!k){ put("2. Paste your key above to test it.", "var(--warn)"); return; }
-  put("2. Checking your key…");
+  const okShape = /^sk-or-v1-[a-f0-9]{64}$/i.test(k);
+  put(`2. Key format: ${k.slice(0,9)}…${k.slice(-3)}, ${k.length} characters ${okShape ? "(looks right)" : "(unexpected: OpenRouter keys are sk-or-v1- plus 64 characters, 73 in total)"}`, okShape ? null : "var(--warn)");
+  put("3. Checking your key with OpenRouter…");
   try{
     const r = await fetch("https://openrouter.ai/api/v1/auth/key", {headers:{"Authorization":"Bearer "+k}});
     let body = {}; try{ body = await r.json(); }catch{}
-    if (r.ok){ const d = body.data || {}; lines[1] = `2. Key: OK${d.limit_remaining != null ? ` (credit left: ${d.limit_remaining})` : ""}`; put("All good. Save and start a debate.", "var(--good)"); }
-    else { lines[1] = `2. Key: REJECTED (${r.status}${body.error?.message ? ": " + body.error.message : ""})`; put("Check the key at openrouter.ai/settings/keys, paste it again, then Save.", "var(--bad)"); }
-  }catch(e){ lines[1] = `2. Key check: BLOCKED (${e.message})`; put("openrouter.ai is reachable but the request with your key was blocked. Send Claude a screenshot of this.", "var(--bad)"); }
+    if (r.ok){ const d = body.data || {}; lines[2] = `3. Key: OK${d.limit_remaining != null ? ` (credit left: ${d.limit_remaining})` : ""}`; put("All good. Save and start a debate.", "var(--good)"); }
+    else { lines[2] = `3. Key: REJECTED (${r.status}${body.error?.message ? ": " + body.error.message : ""})`; put("Check the key at openrouter.ai/settings/keys, paste it again, then Save.", "var(--bad)"); }
+  }catch(e){ lines[2] = `3. Key check: BLOCKED (${e.message})`; put("openrouter.ai is reachable but the request with your key was blocked. Send Claude a screenshot of this.", "var(--bad)"); }
 };
 
 // ---------- score ----------
