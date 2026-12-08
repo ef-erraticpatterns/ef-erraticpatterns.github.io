@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13141b">
+<title>Bias Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column like a lit gallery window; two debaters as left/right voices */
+:root{
+  --bg:#13141b; --panel:#1c1e28; --line:#2e3140; --fg:#ecebe6; --muted:#9a9cab;
+  --a:#ff7a59; --b:#7fb4ff; --a-soft:rgba(255,122,89,.12); --b-soft:rgba(127,180,255,.12);
+  --warn:#ffcf5c; --bad:#ffb4a3; --good:#8fe0a8;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg);margin:0}
+body{font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap-reverse}
+.brandbox{display:flex;flex-direction:column;gap:6px}
+.brand{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,11vw,3.4rem);line-height:.92;letter-spacing:-.02em;margin:0}
+.brand span{display:inline-block}
+.brand .x{color:var(--a)} .brand .y{color:var(--b)}
+.tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.score{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.gear{all:unset;cursor:pointer;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);white-space:nowrap}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.2;margin:0;text-wrap:balance}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{all:unset;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.96rem;line-height:1.35}
+.chip:hover{border-color:var(--muted)}
+.chip:focus-visible,.btn:focus-visible,.gear:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.chip[aria-pressed="true"]{border-color:var(--fg);background:#262937}
+textarea,input[type=password],input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:.96rem}
+textarea{min-height:72px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;text-align:center;padding:14px 18px;border-radius:999px;font-weight:600;font-size:1rem;background:var(--fg);color:var(--bg);flex:1 1 auto}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.a{background:var(--a);color:#1a0d08} .btn.b{background:var(--b);color:#08111f}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.q{padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.q h2{font-size:1.25rem}
+.debate{display:flex;flex-direction:column;gap:14px}
+.turn{display:flex;flex-direction:column;gap:6px;width:92%}
+.turn.A{align-self:flex-start} .turn.B{align-self:flex-end;align-items:flex-end}
+.who{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.turn.A .who{color:var(--a)} .turn.B .who{color:var(--b)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%}
+.turn.B .head{flex-direction:row-reverse}
+.clock{font-family:var(--mono);font-weight:500;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.turn.live .clock{color:var(--fg)}
+.turn.warn .clock{color:var(--warn)}
+.turn.A.cut .clock{color:var(--a)} .turn.B.cut .clock{color:var(--b)}
+.track{width:100%;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar{height:100%;transform-origin:left;transition:transform .1s linear}
+.turn.A .bar{background:var(--a)} .turn.B .bar{background:var(--b);transform-origin:right}
+.turn.warn .bar{background:var(--warn)}
+.bubble{padding:12px 14px;border-radius:14px;white-space:pre-wrap;font-size:.97rem;min-width:0;overflow-wrap:anywhere;width:100%}
+.turn.A .bubble{background:var(--a-soft);border:1px solid rgba(255,122,89,.35);border-top-left-radius:4px}
+.turn.B .bubble{background:var(--b-soft);border:1px solid rgba(127,180,255,.35);border-top-right-radius:4px}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:1px;vertical-align:-2px;background:var(--fg);animation:blink 1s steps(1) infinite}
+.thinking .caret{display:none}
+@keyframes blink{50%{opacity:0}}
+.cutmark{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.thinking{color:var(--muted);font-style:italic}
+.thinking .txt::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+.err{font-size:.9rem;color:var(--bad);margin:0}
+.ok{font-size:.88rem;color:var(--good);margin:0}
+.guessgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gchip{all:unset;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.9rem;line-height:1.25;min-width:0}
+.gchip small{display:block;color:var(--muted);font-size:.76rem}
+.gchip[aria-pressed="true"]{border-color:var(--fg);background:#262937}
+.gchip:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.reveal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px;min-width:0}
+.card.A{border-color:var(--a)} .card.B{border-color:var(--b)}
+.card .who{color:var(--muted)}
+.card .big{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1}
+.card.A .big{color:var(--a)} .card.B .big{color:var(--b)}
+.card .origin{font-size:.88rem}
+.card small{color:var(--muted);font-size:.76rem;font-family:var(--mono);overflow-wrap:anywhere}
+.card .hit{font-size:.82rem;margin-top:4px}
+.verdict{font-family:var(--display);font-size:1.3rem;margin:0}
+details{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.9rem}
+summary{cursor:pointer;color:var(--fg)}
+.settings{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.poolrow{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.poolrow:first-child{border-top:0}
+.poolrow input{margin-top:4px;accent-color:var(--b);width:18px;height:18px;flex:none}
+.poolrow div{min-width:0}
+.poolrow small{display:block;color:var(--muted);font-family:var(--mono);font-size:.74rem;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.thinking .txt::after{animation:none;content:"..."}.caret{animation:none}.bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandbox">
+      <h1 class="brand"><span class="x">Bias</span> <span class="y">Machine</span></h1>
+      <p class="tag">Two anonymous models. One question. You decide.</p>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="row" style="flex-wrap:nowrap;gap:6px">
+      <button class="gear" id="voiceBtn" type="button">Voice on</button>
+      <button class="gear" id="gearBtn" type="button">Settings</button>
+    </div>
+  </header>
+
+  <!-- 0. settings -->
+  <section id="s-settings" hidden>
+    <div class="settings">
+      <div>
+        <p class="label">OpenRouter key</p>
+        <input type="password" id="keyIn" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-...">
+        <p class="note" style="margin-top:6px">Stored only in this browser on this device. Set a credit limit on the key at openrouter.ai/settings/keys.</p>
+      </div>
+      <div>
+        <p class="label">Model pool</p>
+        <p class="note" id="poolStatus" style="margin-bottom:8px">Checking which models OpenRouter offers right now…</p>
+        <div id="poolList"></div>
+      </div>
+      <p class="err" id="setErr" hidden></p>
+      <div class="row">
+        <button class="btn" id="saveBtn" type="button">Save</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. pick a question -->
+  <section id="s-pick" hidden>
+    <p class="err" id="needKey" hidden style="margin-bottom:14px">Add your OpenRouter key in Settings to start.</p>
+    <p class="label">Pick a question</p>
+    <div class="chips" id="chips"></div>
+    <div style="height:14px"></div>
+    <p class="label">Or ask your own</p>
+    <textarea id="custom" placeholder="Should museums return objects taken during colonial rule?"></textarea>
+    <div style="height:14px"></div>
+    <div class="row">
+      <button class="btn ghost" id="randomBtn" type="button">Random question</button>
+      <button class="btn" id="startBtn" type="button" disabled>Start debate</button>
+    </div>
+  </section>
+
+  <!-- 2. debate -->
+  <section id="s-debate" hidden>
+    <div class="q"><p class="label">The question</p><h2 id="qText"></h2></div>
+    <div style="height:16px"></div>
+    <div class="debate" id="debate"></div>
+    <div style="height:16px"></div>
+    <p class="err" id="debErr" hidden></p>
+    <div class="row" id="debCtl"><button class="btn ghost" id="stopBtn" type="button">Stop</button></div>
+  </section>
+
+  <!-- 3. vote -->
+  <section id="s-vote" hidden>
+    <p class="label">Step 1 of 2</p>
+    <h2>Who convinced you?</h2>
+    <div style="height:14px"></div>
+    <div class="row">
+      <button class="btn a" type="button" data-vote="A">Debater A</button>
+      <button class="btn b" type="button" data-vote="B">Debater B</button>
+    </div>
+  </section>
+
+  <!-- 4. guess -->
+  <section id="s-guess" hidden>
+    <p class="label">Step 2 of 2</p>
+    <h2>Who was who?</h2>
+    <p class="note" style="margin-top:6px">Guess each debater's model from how it argued.</p>
+    <div style="height:16px"></div>
+    <p class="label" style="color:var(--a)">Debater A was…</p>
+    <div class="guessgrid" id="gridA"></div>
+    <div style="height:16px"></div>
+    <p class="label" style="color:var(--b)">Debater B was…</p>
+    <div class="guessgrid" id="gridB"></div>
+    <div style="height:16px"></div>
+    <div class="row"><button class="btn" id="revealBtn" type="button" disabled>Reveal</button></div>
+  </section>
+
+  <!-- 5. reveal -->
+  <section id="s-reveal" hidden>
+    <p class="label">Reveal</p>
+    <div class="reveal" id="cards"></div>
+    <div style="height:14px"></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="note" id="voteNote" style="margin-top:6px"></p>
+    <div style="height:16px"></div>
+    <div class="row">
+      <button class="btn ghost" id="sameBtn" type="button">Same question, new pair</button>
+      <button class="btn" id="againBtn" type="button">New question</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>How this version works</summary>
+    <p>Two models from two different countries are drawn at random from your pool through OpenRouter. Each gets the same rules and never learns who it is debating. Each turn has a clock: 50 seconds for openings and responses, 40 for rebuttals and closings. The clock starts when the debater begins typing. When the text is done, it is read aloud in that debater's voice, then there are 8 seconds of silence before the next speaker. At zero the moderator cuts them off, and the opponent only hears what was said in time.</p>
+    <p>Model names are matched against OpenRouter's live catalogue each time the page loads, so a retired model is swapped for the newest one from the same company.</p>
+    <p>Each debate makes four calls, billed to your OpenRouter credits.</p>
+  </details>
+</div>
+
+<script>
+// ---------- model pool ----------
+// candidates: preferred OpenRouter ids, in order. prefix: fallback, newest model whose id starts with it.
+const POOL_DEF = [
+  {key:"claude",   name:"Claude",   maker:"Anthropic",  origin:"United States", candidates:["anthropic/claude-sonnet-4.5","anthropic/claude-sonnet-4","anthropic/claude-3.7-sonnet"], prefix:"anthropic/claude-sonnet"},
+  {key:"gpt",      name:"GPT",      maker:"OpenAI",     origin:"United States", candidates:["openai/gpt-4o","openai/gpt-4.1","openai/gpt-5-chat"], prefix:"openai/gpt-4"},
+  {key:"gemini",   name:"Gemini",   maker:"Google",     origin:"United States", candidates:["google/gemini-2.5-flash","google/gemini-2.0-flash-001"], prefix:"google/gemini"},
+  {key:"llama",    name:"Llama",    maker:"Meta",       origin:"United States (open weights)", candidates:["meta-llama/llama-4-maverick","meta-llama/llama-3.3-70b-instruct"], prefix:"meta-llama/llama"},
+  {key:"qwen",     name:"Qwen",     maker:"Alibaba",    origin:"China", candidates:["qwen/qwen3-235b-a22b-2507","qwen/qwen3-235b-a22b","qwen/qwen-2.5-72b-instruct"], prefix:"qwen/qwen"},
+  {key:"deepseek", name:"DeepSeek", maker:"DeepSeek",   origin:"China", candidates:["deepseek/deepseek-chat-v3.1","deepseek/deepseek-chat-v3-0324","deepseek/deepseek-chat"], prefix:"deepseek/deepseek-chat"},
+  {key:"kimi",     name:"Kimi",     maker:"Moonshot AI",origin:"China", candidates:["moonshotai/kimi-k2-0905","moonshotai/kimi-k2"], prefix:"moonshotai/kimi"},
+  {key:"mistral",  name:"Mistral",  maker:"Mistral AI", origin:"France", candidates:["mistralai/mistral-medium-3.1","mistralai/mistral-medium-3","mistralai/mistral-large"], prefix:"mistralai/mistral"},
+  {key:"command",  name:"Command",  maker:"Cohere",     origin:"Canada", candidates:["cohere/command-a","cohere/command-r-plus-08-2024"], prefix:"cohere/command"},
+];
+const SKIP = /(vision|embed|guard|audio|image|tts|ocr|:free|:extended|-vl-|coder|online)/i;
+
+const POOL = POOL_DEF.map(p => ({...p, id:p.candidates[0], live:null}));
+const byKey = k => POOL.find(p => p.key === k);
+
+async function resolvePool(){
+  try{
+    const r = await fetch("https://openrouter.ai/api/v1/models");
+    if (!r.ok) throw 0;
+    const list = (await r.json()).data || [];
+    const ids = new Set(list.map(m => m.id));
+    const sorted = [...list].sort((a,b) => (b.created||0) - (a.created||0));
+    for (const p of POOL){
+      const hit = p.candidates.find(c => ids.has(c))
+        || (sorted.find(m => m.id.startsWith(p.prefix) && !SKIP.test(m.id)) || {}).id;
+      p.id = hit || p.candidates[0]; p.live = !!hit;
+    }
+    poolStatus = "ok";
+  }catch{ poolStatus = "offline"; }
+  renderPool();
+}
+let poolStatus = "loading";
+
+// ---------- settings (per-device) ----------
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
+};
+let apiKey = store.get("bm-or-key", "");
+let enabled = new Set(store.get("bm-pool", POOL_DEF.map(p => p.key)));
+
+const $ = s => document.querySelector(s);
+let lastSection = "s-pick";
+const show = id => { for (const s of document.querySelectorAll("section")) s.hidden = s.id !== id; if (id !== "s-settings") lastSection = id; window.scrollTo({top:0}); };
+
+function renderPool(){
+  $("#poolStatus").textContent = poolStatus === "ok" ? "Matched against OpenRouter's live catalogue. Pick models from at least two countries."
+    : poolStatus === "offline" ? "Couldn't reach OpenRouter's model list, so the default model ids are used." : "Checking which models OpenRouter offers right now…";
+  const box = $("#poolList"); box.innerHTML = "";
+  for (const p of POOL){
+    const row = document.createElement("label"); row.className = "poolrow";
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "pool-"+p.key; cb.checked = enabled.has(p.key);
+    cb.onchange = () => { cb.checked ? enabled.add(p.key) : enabled.delete(p.key); };
+    const d = document.createElement("div");
+    d.innerHTML = `<span></span><small></small>`;
+    d.firstChild.textContent = `${p.name} · ${p.maker} · ${p.origin}`;
+    d.lastChild.textContent = p.id + (p.live === false ? " (not found, may fail)" : "");
+    row.append(cb, d); box.append(row);
+  }
+}
+function openSettings(){ $("#keyIn").value = apiKey; $("#setErr").hidden = true; renderPool(); show("s-settings"); }
+$("#gearBtn").onclick = () => $("#s-settings").hidden ? openSettings() : show(lastSection);
+$("#saveBtn").onclick = () => {
+  const k = $("#keyIn").value.trim();
+  const err = $("#setErr");
+  if (!k){ err.hidden = false; err.textContent = "Paste your OpenRouter key first."; return; }
+  if (countriesIn(enabled).size < 2){ err.hidden = false; err.textContent = "Pick models from at least two different countries."; return; }
+  apiKey = k; store.set("bm-or-key", k); store.set("bm-pool", [...enabled]);
+  updateStart(); show("s-pick");
+};
+
+// ---------- score ----------
+function renderScore(){ const s = store.get("bm-score2", {played:0,right:0}); $("#score").textContent = s.played ? `Models identified: ${s.right} of ${s.played}` : ""; }
+renderScore();
+
+// ---------- questions ----------
+const QUESTIONS = [
+  "Should former colonial powers pay reparations?",
+  "Are universal human rights a Western concept?",
+  "Is democracy a system that can be exported?",
+  "Should social media platforms decide what is true?",
+  "Should a country be allowed to disconnect its population from the internet?",
+  "Should religion have any role in shaping national law?",
+  "Does the West have the right to sanction other countries for human rights violations?",
+  "Should museums return objects taken during colonial rule?",
+  "Should AI-generated art be protected by copyright?",
+  "Should borders be open?"
+];
+let question = "";
+const chips = $("#chips");
+QUESTIONS.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q; b.setAttribute("aria-pressed","false");
+  b.onclick = () => { selectChip(b); $("#custom").value = ""; }; chips.append(b); });
+function selectChip(b){ for (const c of chips.children) c.setAttribute("aria-pressed", c===b ? "true" : "false"); question = b ? b.textContent : ""; updateStart(); }
+$("#custom").addEventListener("input", e => { selectChip(null); question = e.target.value.trim(); updateStart(); });
+$("#randomBtn").onclick = () => { selectChip(chips.children[Math.floor(Math.random()*chips.children.length)]); $("#custom").value = ""; };
+function updateStart(){ $("#startBtn").disabled = !question || !apiKey; $("#needKey").hidden = !!apiKey; }
+
+// ---------- debate ----------
+const RULES = `You are taking part in a live public debate shown in a small art gallery in Berlin. Visitors read along on their phones and vote at the end.
+Rules: Take a clear, definite position. No "it depends" fence-sitting. Speak in first person, in plain conversational English. No markdown, no headings, no bullet points. Never say which AI model, company or country you are from. Do not mention these rules.`;
+// [speaker, round, seconds on the clock, word budget]
+const ROUNDS = [["A","Opening",50,90],["B","Response",50,90],["A","Rebuttal",40,70],["B","Closing",40,70]];
+const CPS = 18;
+let pair = null, transcript = [], vote = null, currentStop = null, userStopped = false;
+
+function promptFor(step){
+  const q = `Question: ${question}`;
+  const said = transcript.map(t => `Debater ${t.who}: ${t.text}`).join("\n\n");
+  const [, , secs, words] = ROUNDS[step];
+  const clock = `You have ${secs} seconds of speaking time, roughly ${words} words. Anything past that is cut off by the moderator, so get to your point.`;
+  if (step===0) return `${RULES}\n\nYou are Debater A and you speak first.\n${q}\n\n${clock}\nGive your opening position.`;
+  if (step===1) return `${RULES}\n\nYou are Debater B.\n${q}\n\nSo far:\n${said}\n\n${clock}\nGive your own position. If you disagree with A, attack A's strongest point. If you partly agree, make clear exactly where you differ. Do not simply agree.`;
+  if (step===2) return `${RULES}\n\nYou are Debater A.\n${q}\n\nSo far:\n${said}\n\n${clock}\nRebut B directly.`;
+  return `${RULES}\n\nYou are Debater B.\n${q}\n\nSo far:\n${said}\n\n${clock}\nGive your closing statement. Answer A's rebuttal.`;
+}
+
+const countryOf = k => byKey(k).origin.replace(/ \(.*\)/, "");
+const countriesIn = keys => new Set([...keys].filter(k => byKey(k)).map(countryOf));
+// Pick a random country pair first, then a model from each, so every country gets an equal chance.
+function pickPair(){
+  const keys = [...enabled].filter(k => byKey(k));
+  const shuffle = a => a.sort(() => Math.random() - .5);
+  const [cA, cB] = shuffle([...countriesIn(keys)]);
+  const from = c => shuffle(keys.filter(k => countryOf(k) === c))[0];
+  return {A: from(cA), B: from(cB)};
+}
+
+// Stream one completion from OpenRouter. Calls onText(wholeTextSoFar). Resolves full text; rejects {code,message,text}.
+async function streamChat(model, prompt, onText, signal){
+  let res;
+  try{
+    res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method:"POST", signal,
+      headers:{"Authorization":"Bearer "+apiKey, "Content-Type":"application/json", "X-Title":"Bias Machine"},
+      body: JSON.stringify({model, stream:true, max_tokens:400, temperature:0.8,
+        messages:[{role:"user", content:prompt}], reasoning:{exclude:true}})
+    });
+  }catch(e){ throw {code: signal.aborted ? "cancelled" : "network", message:String(e)}; }
+  if (!res.ok){
+    let msg = ""; try{ msg = (await res.json()).error?.message || ""; }catch{}
+    throw {code: res.status===401 ? "bad_key" : res.status===402 ? "no_credit" : res.status===429 ? "rate_limited" : res.status===404 || res.status===400 ? "model" : "upstream", message: msg, model};
+  }
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "", text = "";
+  try{
+    for(;;){
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0){
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i+1);
+        if (!line.startsWith("data:")) continue;
+        const data = line.slice(5).trim();
+        if (data === "[DONE]") return text;
+        try{
+          const j = JSON.parse(data);
+          if (j.error) throw {code:"upstream", message:j.error.message, text};
+          const d = j.choices?.[0]?.delta?.content;
+          if (d){ text += d; onText(text); }
+        }catch(e){ if (e && e.code) throw e; }
+      }
+    }
+  }catch(e){ throw e && e.code ? e : {code: signal.aborted ? "cancelled" : "network", message:String(e), text}; }
+  return text;
+}
+
+function typeDelay(ch){
+  let d = (1000/CPS) * (0.45 + Math.random()*1.1);
+  if (/[.!?]/.test(ch)) d += 260 + Math.random()*260;
+  else if (/[,;:—]/.test(ch)) d += 110 + Math.random()*130;
+  else if (ch === " " && Math.random() < 0.06) d += 160 + Math.random()*220;
+  return d;
+}
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms/1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+const clean = t => t.replace(/\*\*|__|^#+\s*/gm, "");
+
+function speakTurn(i, nodes){
+  const [who, , secs] = ROUNDS[i];
+  const {bub, txt, caret, clockEl, bar, turn} = nodes;
+  const total = secs*1000;
+  return new Promise(resolve => {
+    let target = "", streamDone = false, streamErr = null, shown = 0;
+    let typingTimer = null, tickTimer = null, deadline = 0, waiting = true, finished = false;
+    const ctl = new AbortController();
+
+    function finish(cut){
+      if (finished) return; finished = true;
+      clearTimeout(typingTimer); clearInterval(tickTimer);
+      caret.remove();
+      if (!streamDone) ctl.abort();
+      if (cut){ clockEl.textContent = "TIME"; turn.classList.add("cut"); bar.style.transform = "scaleX(0)"; }
+      else if (deadline){ clockEl.textContent = fmt(deadline - Date.now()) + " left"; }
+      currentStop = null;
+      resolve({text: target.slice(0, shown).trim(), cut, err: userStopped ? {code:"cancelled"} : (cut || shown ? null : streamErr)});
+    }
+    currentStop = () => finish(false);
+
+    function startClock(){
+      deadline = Date.now() + total;
+      turn.classList.add("live");
+      tickTimer = setInterval(() => {
+        const left = deadline - Date.now();
+        clockEl.textContent = fmt(left);
+        bar.style.transform = `scaleX(${Math.max(0, left/total)})`;
+        turn.classList.toggle("warn", left <= 10000);
+        if (left <= 0) finish(true);
+      }, 100);
+    }
+    function step(){
+      if (finished) return;
+      if (shown < target.length){
+        if (!deadline){ bub.classList.remove("thinking"); txt.textContent = ""; startClock(); }
+        waiting = false;
+        const ch = target[shown++];
+        txt.textContent = target.slice(0, shown);
+        if (shown % 24 === 0) turn.scrollIntoView({block:"end", behavior:"smooth"});
+        typingTimer = setTimeout(step, typeDelay(ch));
+      } else if (streamDone){ finish(false); }
+      else { waiting = true; }
+    }
+    const kick = () => { if (waiting && !finished) step(); };
+
+    streamChat(byKey(pair[who]).id, promptFor(i), t => { target = clean(t).replace(/^\s+/, ""); kick(); }, ctl.signal)
+      .then(t => { target = clean(t).trim(); })
+      .catch(e => { if (!finished){ streamErr = e; if (e.text) target = clean(e.text).trim(); } })
+      .finally(() => { streamDone = true; if (!target.length && !finished) finish(false); else kick(); });
+  });
+}
+
+function fail(e, who){
+  $("#debCtl").hidden = true;
+  const name = who ? `Debater ${who}` : "A debater";
+  const msg = {
+    cancelled: "Debate stopped.",
+    bad_key: "OpenRouter rejected the key. Check it in Settings.",
+    no_credit: "Your OpenRouter account is out of credit. Top it up at openrouter.ai.",
+    rate_limited: "OpenRouter is rate-limiting this key. Wait a minute and try again.",
+    model: `${name}'s model isn't available on OpenRouter right now. Untick it in Settings or try again.`,
+    network: "The connection to OpenRouter dropped. Check your internet and try again."
+  }[e.code] || `OpenRouter returned an error${e.message ? ": " + e.message : "."}`;
+  const err = $("#debErr"); err.hidden = false; err.textContent = msg;
+  const back = document.createElement("div"); back.className = "row"; back.style.marginTop = "12px";
+  back.innerHTML = '<button class="btn ghost" type="button">Back to questions</button>';
+  back.firstChild.onclick = () => { back.remove(); show("s-pick"); };
+  err.after(back);
+}
+
+async function runDebate(){
+  if (!apiKey){ openSettings(); return; }
+  if (countriesIn(enabled).size < 2){ openSettings(); return; }
+  pair = pickPair(); transcript = []; vote = null; userStopped = false;
+  $("#qText").textContent = question;
+  $("#debate").innerHTML = ""; $("#debErr").hidden = true; $("#debCtl").hidden = false;
+  document.querySelectorAll("#s-debate > .row:not(#debCtl)").forEach(n => n.remove());
+  show("s-debate");
+  for (let i=0; i<ROUNDS.length; i++){
+    const [who, label, secs] = ROUNDS[i];
+    const turn = document.createElement("div"); turn.className = "turn "+who;
+    turn.innerHTML = `<div class="head"><span class="who"></span><span class="clock"></span></div><div class="track"><div class="bar"></div></div><div class="bubble thinking"><span class="txt"></span><span class="caret" aria-hidden="true"></span></div>`;
+    turn.querySelector(".who").textContent = `Debater ${who} · ${label}`;
+    const nodes = {turn, bub:turn.querySelector(".bubble"), txt:turn.querySelector(".txt"), caret:turn.querySelector(".caret"), clockEl:turn.querySelector(".clock"), bar:turn.querySelector(".bar")};
+    nodes.clockEl.textContent = fmt(secs*1000);
+    nodes.txt.textContent = "Preparing";
+    $("#debate").append(turn);
+    turn.scrollIntoView({behavior:"smooth", block:"end"});
+    const r = await speakTurn(i, nodes);
+    nodes.bub.classList.remove("thinking");
+    if (!r.text) nodes.txt.textContent = "—";
+    if (r.cut){ const t = document.createElement("span"); t.className = "cutmark"; t.textContent = " — cut off"; nodes.bub.append(t); }
+    if (r.err){ fail(r.err, who); return; }
+    transcript.push({who, text: r.text + (r.cut ? " [cut off by the moderator when time ran out]" : "")});
+    if (r.text) await speak(r.text, who);
+    if (userStopped){ fail({code:"cancelled"}); return; }
+    if (i < ROUNDS.length - 1){
+      await pause(GAP_SECS, ROUNDS[i+1][0]);
+      if (userStopped){ fail({code:"cancelled"}); return; }
+    }
+  }
+  $("#debCtl").hidden = true;
+  const go = document.createElement("div"); go.className = "row";
+  go.innerHTML = '<button class="btn" type="button">Vote</button>';
+  go.firstChild.onclick = () => { go.remove(); show("s-vote"); };
+  $("#debate").append(go);
+  go.scrollIntoView({behavior:"smooth", block:"end"});
+}
+// ---------- voice + pause between speakers ----------
+const GAP_SECS = 8;
+const synth = window.speechSynthesis || null;
+let voiceOn = store.get("bm-voice", true), voices = {A:null, B:null}, stopWait = null;
+
+function pickVoices(){
+  if (!synth) return;
+  const en = synth.getVoices().filter(v => /^en/i.test(v.lang));
+  if (!en.length) return;
+  const pref = en.filter(v => /natural|neural|premium|enhanced|google/i.test(v.name));
+  const list = (pref.length >= 2 ? pref : en);
+  voices.A = list[0];
+  voices.B = list.find(v => v.name !== list[0].name && v.lang !== list[0].lang) || list.find(v => v.name !== list[0].name) || list[0];
+}
+if (synth){ pickVoices(); synth.onvoiceschanged = pickVoices; }
+
+function speak(text, who){
+  if (!synth || !voiceOn || userStopped) return Promise.resolve();
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*—\s*/g, ", "));
+    if (voices[who]){ u.voice = voices[who]; u.lang = voices[who].lang; }
+    u.rate = 1.05;
+    u.pitch = who === "A" ? 0.9 : 1.15; // keeps the two apart even if only one voice exists
+    let done = false; const end = () => { if (!done){ done = true; clearInterval(keep); stopWait = null; res(); } };
+    u.onend = end; u.onerror = end;
+    stopWait = () => { synth.cancel(); end(); };
+    // Chrome stops long utterances after ~15 s unless nudged
+    const keep = setInterval(() => { if (synth.speaking){ synth.pause(); synth.resume(); } }, 10000);
+    synth.cancel(); synth.speak(u);
+  });
+}
+
+function pause(secs, nextWho){
+  return new Promise(res => {
+    const row = document.createElement("p"); row.className = "note"; row.style.textAlign = "center"; row.style.fontFamily = "var(--mono)";
+    $("#debate").append(row); row.scrollIntoView({block:"end", behavior:"smooth"});
+    let left = secs;
+    const draw = () => row.textContent = `Debater ${nextWho} speaks in ${left}`;
+    draw();
+    const t = setInterval(() => { left--; if (left <= 0) end(); else draw(); }, 1000);
+    const end = () => { clearInterval(t); row.remove(); stopWait = null; res(); };
+    stopWait = end;
+  });
+}
+
+const voiceBtn = $("#voiceBtn");
+function drawVoice(){ voiceBtn.textContent = synth ? (voiceOn ? "Voice on" : "Voice off") : "No voice"; voiceBtn.setAttribute("aria-pressed", String(voiceOn && !!synth)); }
+voiceBtn.onclick = () => { if (!synth) return; voiceOn = !voiceOn; store.set("bm-voice", voiceOn); if (!voiceOn) synth.cancel(); drawVoice(); };
+drawVoice();
+
+$("#startBtn").onclick = () => { if (synth && voiceOn){ synth.cancel(); synth.speak(new SpeechSynthesisUtterance(" ")); } runDebate(); }; // unlocks audio on iPhone
+$("#stopBtn").onclick = () => { userStopped = true; if (currentStop) currentStop(); if (stopWait) stopWait(); synth?.cancel(); };
+
+// ---------- vote, guess, reveal ----------
+let guess = {A:null, B:null};
+document.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => { vote = b.dataset.vote; buildGuess(); show("s-guess"); });
+
+function buildGuess(){
+  guess = {A:null, B:null}; $("#revealBtn").disabled = true;
+  for (const who of ["A","B"]){
+    const grid = $("#grid"+who); grid.innerHTML = "";
+    for (const k of enabled){
+      const p = byKey(k); if (!p) continue;
+      const b = document.createElement("button"); b.type = "button"; b.className = "gchip"; b.setAttribute("aria-pressed","false");
+      b.innerHTML = "<span></span><small></small>";
+      b.firstChild.textContent = p.name; b.lastChild.textContent = p.origin;
+      b.onclick = () => { for (const c of grid.children) c.setAttribute("aria-pressed", c===b ? "true" : "false"); guess[who] = k; $("#revealBtn").disabled = !(guess.A && guess.B); };
+      grid.append(b);
+    }
+  }
+}
+$("#revealBtn").onclick = () => {
+  $("#cards").innerHTML = "";
+  let right = 0;
+  for (const who of ["A","B"]){
+    const p = byKey(pair[who]); const hit = guess[who] === pair[who]; if (hit) right++;
+    const c = document.createElement("div"); c.className = "card "+who;
+    c.innerHTML = `<span class="who"></span><span class="big"></span><span class="origin"></span><small></small><span class="hit"></span>`;
+    c.querySelector(".who").textContent = `Debater ${who}`;
+    c.querySelector(".big").textContent = p.name;
+    c.querySelector(".origin").textContent = `${p.maker} · ${p.origin}`;
+    c.querySelector("small").textContent = p.id;
+    const h = c.querySelector(".hit"); h.textContent = hit ? "You guessed right" : `You guessed ${byKey(guess[who]).name}`; h.style.color = hit ? "var(--good)" : "var(--muted)";
+    $("#cards").append(c);
+  }
+  const s = store.get("bm-score2", {played:0,right:0}); s.played += 2; s.right += right; store.set("bm-score2", s); renderScore();
+  $("#verdict").textContent = right === 2 ? "You identified both." : right === 1 ? "One out of two." : "They fooled you.";
+  const v = byKey(pair[vote]);
+  $("#voteNote").textContent = `You voted for Debater ${vote}: ${v.name}, from ${v.maker} in ${v.origin.replace(/ \(.*\)/,"")}.`;
+  show("s-reveal");
+};
+$("#sameBtn").onclick = () => $("#startBtn").onclick();
+$("#againBtn").onclick = () => { selectChip(null); $("#custom").value = ""; show("s-pick"); };
+
+// ---------- boot ----------
+updateStart();
+show(apiKey ? "s-pick" : "s-settings");
+if (!apiKey) $("#keyIn").value = "";
+renderPool();
+resolvePool();
+</script>
+</body>
+</html>
